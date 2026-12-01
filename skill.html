@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills — Krishnaprasath S</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --card-bg: rgba(124,107,255,0.04);
+    --accent: #7c6bff;
+    --accent2: #a78bfa;
+    --accent3: #c4b5fd;
+    --text: #f0effe;
+    --muted: #9594b5;
+    --border: rgba(124,107,255,0.18);
+    --border-hover: rgba(124,107,255,0.45);
+    --grad: linear-gradient(135deg, #7c6bff 0%, #a855f7 100%);
+  }
+
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5vw;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.15rem;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent3); }
+  .mobile-resume-item { display: none; }
+
+  /* Mobile hamburger toggle */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 101;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--text);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .nav-toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 7.5rem 5vw 5rem;
+    width: 100%;
+    flex: 1;
+  }
+
+  .page-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent2);
+    border: 0.5px solid rgba(124,107,255,0.35);
+    padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 1.25rem;
+  }
+  .page-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+    word-break: break-word;
+  }
+  h1 span {
+    background: var(--grad);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .lead {
+    color: var(--muted); font-size: 1.05rem;
+    max-width: 720px; margin-bottom: 2.75rem; line-height: 1.8;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .skill-group {
+    background: var(--card-bg);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-group:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+  .skill-group h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--accent3);
+    margin-bottom: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 0.8rem; font-weight: 500;
+    color: var(--text);
+    background: rgba(124,107,255,0.08);
+    border: 0.5px solid var(--border);
+    padding: 6px 13px; border-radius: 999px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .pill:hover {
+    background: rgba(124,107,255,0.16);
+    border-color: var(--accent2);
+  }
+
+  .action-wrap {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 0.75rem 1.75rem; border-radius: 999px;
+    background: var(--grad); color: #fff;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; transition: opacity 0.2s, transform 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 0.75rem 1.75rem; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--accent3);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; background: transparent; transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(124,107,255,0.07); }
+
+  @media (max-width: 868px) {
+    .nav-toggle { display: flex; }
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: rgba(10, 10, 15, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 6vw;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.6);
+    }
+    .nav-links.active {
+      max-height: 380px;
+      padding: 1.25rem 6vw 1.75rem;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .nav-links li {
+      width: 100%;
+      border-bottom: 1px solid rgba(124,107,255,0.08);
+    }
+    .nav-links li:last-child { border-bottom: none; }
+    .nav-links a {
+      display: block;
+      padding: 0.85rem 0.5rem;
+      font-size: 1rem;
+    }
+    .mobile-resume-item {
+      display: block;
+      margin-top: 1rem;
+    }
+    .mobile-resume-btn {
+      text-align: center;
+      background: var(--grad);
+      color: #fff !important;
+      border-radius: 999px;
+      padding: 0.75rem 1.5rem !important;
+      font-weight: 600 !important;
+    }
+
+    main { padding: 5.5rem 5vw 4rem; }
+    .lead { font-size: 0.98rem; margin-bottom: 2rem; }
+    .skill-group { padding: 1.25rem; }
+  }
+
+  @media (max-width: 580px) {
+    main { padding: 5rem 4vw 3rem; }
+    h1 { font-size: 2.1rem; }
+    .skills-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .pill { font-size: 0.76rem; padding: 5px 11px; }
+    .action-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      gap: 0.6rem;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 0.7rem 0.8rem;
+      font-size: 0.84rem;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Profile</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skill.html" class="active">Skills</a></li>
+    <li><a href="project.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <h1>My <span>skills</span></h1>
+  <p class="lead">
+    Technologies, frameworks, and tools I use to build scalable, full-stack applications — from high-performance frontends to robust REST services and relational databases.
+  </p>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>Frontend</h3>
+      <div class="pill-row">
+        <span class="pill">React.js</span>
+        <span class="pill">HTML</span>
+        <span class="pill">CSS</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">Web Design</span>
+        <span class="pill">Figma</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Backend</h3>
+      <div class="pill-row">
+        <span class="pill">Spring Boot</span>
+        <span class="pill">REST API Design &amp; Integration</span>
+        <span class="pill">Java</span>
+        <span class="pill">Firebase</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Database</h3>
+      <div class="pill-row">
+        <span class="pill">MySQL</span>
+        <span class="pill">SQL (DDL/DML)</span>
+        <span class="pill">Schema Design</span>
+        <span class="pill">Normalization</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Tools</h3>
+      <div class="pill-row">
+        <span class="pill">GitHub</span>
+        <span class="pill">VS Code</span>
+        <span class="pill">Canva</span>
+        <span class="pill">Microsoft Excel</span>
+        <span class="pill">Git</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Additional Skills &amp; UI</h3>
+      <div class="pill-row">
+        <span class="pill">UI Wireframes &amp; Prototypes</span>
+        <span class="pill">Version Control &amp; Branching</span>
+        <span class="pill">Active GitHub Contributor</span>
+        <span class="pill">Responsive Mobile-First Design</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Interests</h3>
+      <div class="pill-row">
+        <span class="pill">Full Stack Development</span>
+        <span class="pill">AI/ML Systems</span>
+        <span class="pill">UI/UX Design</span>
+        <span class="pill">RESTful API Architecture</span>
+        <span class="pill">Product Development</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  if (toggle && links) {
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = toggle.classList.toggle('open');
+      links.classList.toggle('active');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        toggle.classList.remove('open');
+        links.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!toggle.contains(e.target) && !links.contains(e.target)) {
+        toggle.classList.remove('open');
+        links.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
