@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-iota-lilac-45.vercel.app/sitemap.xml
