@@ -1,409 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Projects — Krishnaprasath S</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<meta name="description" content="Projects built by Krishnaprasath S: Water Level Monitoring and Flood Detection System, Scholarship Management System, and AI-Based Athlete Prediction System.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://portfolio-iota-lilac-45.vercel.app/project.html">
-<meta property="og:title" content="Projects — Krishnaprasath S">
-<meta property="og:description" content="Full-stack web, computer vision, and machine learning projects by Krishnaprasath S.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"></noscript>
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #0a0a0f;
-    --card-bg: rgba(124,107,255,0.04);
-    --accent: #7c6bff;
-    --accent2: #a78bfa;
-    --accent3: #c4b5fd;
-    --text: #f0effe;
-    --muted: #9594b5;
-    --border: rgba(124,107,255,0.18);
-    --border-hover: rgba(124,107,255,0.45);
-    --grad: linear-gradient(135deg, #7c6bff 0%, #a855f7 100%);
-  }
-
-  html, body {
-    width: 100%;
-    overflow-x: hidden;
-  }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 16px;
-    line-height: 1.7;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.1rem 5vw;
-    background: rgba(10,10,15,0.85);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 0.5px solid var(--border);
-  }
-  .nav-logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700; font-size: 1.15rem;
-    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-  }
-  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
-  .nav-links a {
-    color: var(--muted); text-decoration: none; font-size: 0.875rem;
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover, .nav-links a.active { color: var(--accent3); }
-  .mobile-resume-item { display: none; }
-
-  /* Mobile hamburger toggle */
-  .nav-toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    z-index: 101;
-  }
-  .nav-toggle span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background-color: var(--text);
-    border-radius: 2px;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-  }
-  .nav-toggle.open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-  .nav-toggle.open span:nth-child(2) {
-    opacity: 0;
-  }
-  .nav-toggle.open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  main {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 7.5rem 5vw 5rem;
-    width: 100%;
-    flex: 1;
-  }
-
-  .page-eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent2);
-    border: 0.5px solid rgba(124,107,255,0.35);
-    padding: 5px 14px; border-radius: 999px;
-    margin-bottom: 1.25rem;
-  }
-  .page-eyebrow::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent);
-  }
-
-  h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 700; line-height: 1.15;
-    letter-spacing: -0.03em;
-    margin-bottom: 1.25rem;
-    word-break: break-word;
-  }
-  h1 span {
-    background: var(--grad);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-
-  .lead {
-    color: var(--muted); font-size: 1.05rem;
-    max-width: 720px; margin-bottom: 2.75rem; line-height: 1.8;
-  }
-
-  .projects-grid {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  .project-card {
-    background: var(--card-bg);
-    border: 0.5px solid var(--border);
-    border-radius: 18px;
-    padding: 2rem;
-    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-  }
-  .project-card:hover {
-    border-color: var(--border-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  }
-
-  .project-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.3rem; font-weight: 600;
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.01em;
-    color: #fff;
-  }
-
-  .project-tags {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-bottom: 1.2rem;
-  }
-  .tag {
-    font-size: 0.78rem; font-weight: 500;
-    color: var(--accent3);
-    border: 0.5px solid rgba(124,107,255,0.35);
-    background: rgba(124,107,255,0.06);
-    padding: 4px 12px; border-radius: 999px;
-  }
-
-  .project-card ul {
-    list-style: none;
-    color: var(--muted);
-    display: flex; flex-direction: column; gap: 0.75rem;
-  }
-  .project-card ul li {
-    padding-left: 1.4rem;
-    position: relative;
-    line-height: 1.7;
-    font-size: 0.95rem;
-  }
-  .project-card ul li::before {
-    content: '';
-    position: absolute; left: 0; top: 0.65rem;
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--grad);
-  }
-
-  .action-wrap {
-    margin-top: 3rem;
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .btn-primary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 0.75rem 1.75rem; border-radius: 999px;
-    background: var(--grad); color: #fff;
-    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.9rem;
-    text-decoration: none; transition: opacity 0.2s, transform 0.2s;
-    border: none; cursor: pointer;
-  }
-  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-  .btn-secondary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 0.75rem 1.75rem; border-radius: 999px;
-    border: 1px solid var(--border); color: var(--accent3);
-    font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 0.9rem;
-    text-decoration: none; background: transparent; transition: border-color 0.2s, background 0.2s;
-  }
-  .btn-secondary:hover { border-color: var(--accent); background: rgba(124,107,255,0.07); }
-
-  @media (max-width: 868px) {
-    .nav-toggle { display: flex; }
-    .nav-links {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      position: fixed;
-      top: 60px;
-      left: 0;
-      right: 0;
-      background: rgba(10, 10, 15, 0.97);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 6vw;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease;
-      box-shadow: 0 16px 32px rgba(0,0,0,0.6);
-    }
-    .nav-links.active {
-      max-height: 380px;
-      padding: 1.25rem 6vw 1.75rem;
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .nav-links li {
-      width: 100%;
-      border-bottom: 1px solid rgba(124,107,255,0.08);
-    }
-    .nav-links li:last-child { border-bottom: none; }
-    .nav-links a {
-      display: block;
-      padding: 0.85rem 0.5rem;
-      font-size: 1rem;
-    }
-    .mobile-resume-item {
-      display: block;
-      margin-top: 1rem;
-    }
-    .mobile-resume-btn {
-      text-align: center;
-      background: var(--grad);
-      color: #fff !important;
-      border-radius: 999px;
-      padding: 0.75rem 1.5rem !important;
-      font-weight: 600 !important;
-    }
-
-    main { padding: 5.5rem 5vw 4rem; }
-    .lead { font-size: 0.98rem; margin-bottom: 2rem; }
-    .project-card { padding: 1.5rem; }
-  }
-
-  @media (max-width: 480px) {
-    main { padding: 5rem 4vw 3rem; }
-    h1 { font-size: 2.1rem; }
-    .project-card { padding: 1.25rem; border-radius: 15px; }
-    .project-title { font-size: 1.15rem; }
-    .project-tags { gap: 6px; margin-bottom: 1rem; }
-    .tag { font-size: 0.74rem; padding: 3px 10px; }
-    .project-card ul li { font-size: 0.88rem; padding-left: 1.2rem; }
-    .action-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      width: 100%;
-      gap: 0.6rem;
-    }
-    .btn-primary, .btn-secondary {
-      padding: 0.7rem 0.8rem;
-      font-size: 0.84rem;
-      text-align: center;
-    }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Krishnaprasath S</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <meta name="description"
+    content="Projects built by Krishnaprasath S: Water Level Monitoring and Flood Detection System, Scholarship Management System, and AI-Based Athlete Prediction System.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portfolio-iota-lilac-45.vercel.app/project.html">
+  <meta property="og:title" content="Projects — Krishnaprasath S">
+  <meta property="og:description"
+    content="Full-stack web, computer vision, and machine learning projects by Krishnaprasath S.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
+
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-<nav>
-  <a class="nav-logo" href="index.html">Profile</a>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="skill.html">Skills</a></li>
-    <li><a href="project.html" class="active">Projects</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-</nav>
-
-<main>
-
-  <h1>Things I've <span>built</span></h1>
-  <p class="lead">
-    Key projects highlighting full-stack development, responsive UI architecture, API integration, and machine learning pipelines.
-  </p>
-
-  <div class="projects-grid">
-
-    <div class="project-card">
-      <div class="project-title">Water Level Monitoring and Flood Detection System</div>
-      <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">OpenCV</span>
-        <span class="tag">Flask REST API</span>
-        <span class="tag">Neon PostgreSQL</span>
-        <span class="tag">Image Processing</span>
-        <span class="tag">Flood Prediction</span>
-      </div>
-      <ul>
-        <li>Developed an intelligent water level monitoring and flood detection system using Python, OpenCV, and image processing techniques to analyse uploaded river images, estimate water levels, and identify potential flood risks in real time.</li>
-        <li>Implemented image processing algorithms, water level analysis, and mathematical prediction models with a Flask REST API and Neon PostgreSQL database to monitor water-level changes, generate flood risk alerts, and provide timely warnings through an interactive dashboard.</li>
+  <nav aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">
+        <span class="nav-logo-mark" aria-hidden="true">KS</span>
+        <span>Krishnaprasath</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skill.html">Skills</a></li>
+        <li><a href="project.html" class="active">Projects</a></li>
+        <li><a href="freelance.html">Freelance</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
+  </nav>
 
-    <div class="project-card">
-      <div class="project-title">Scholarship Management System</div>
-      <div class="project-tags">
-        <span class="tag">HTML5</span>
-        <span class="tag">CSS3</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">MySQL</span>
-        <span class="tag">RBAC</span>
-        <span class="tag">Spring Boot</span>
-      </div>
-      <ul>
-        <li>Developed a full-stack web platform covering end-to-end scholarship lifecycle: student applications, document verification, eligibility checks, and multi-tier admin approval workflows.</li>
-        <li>Designed and implemented role-based access control (RBAC) with distinct portals for applicants, reviewers, and admins; optimized a normalized MySQL schema for accurate tracking and summary reporting.</li>
-      </ul>
+  <main class="page-main" id="main-content">
+    <header class="page-header">
+      <h1>Projects</h1>
+      <p class="lead">
+        Key engineering projects highlighting full-stack web architecture, computer vision, REST API integration, and
+        machine learning pipelines.
+      </p>
+    </header>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-index">01</span>
+          <h2 class="project-title">Water Level Monitoring and Flood Detection System</h2>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Flask REST API</span>
+          <span class="tag">Neon PostgreSQL</span>
+          <span class="tag">Image Processing</span>
+          <span class="tag">Flood Prediction</span>
+        </div>
+        <ul>
+          <li>Developed an intelligent water level monitoring and flood detection system using Python, OpenCV, and image
+            processing techniques to analyse uploaded river images, estimate water levels, and identify potential flood
+            risks in real time.</li>
+          <li>Implemented image processing algorithms, water level analysis, and mathematical prediction models with a
+            Flask REST API and Neon PostgreSQL database to monitor water-level changes, generate flood risk alerts, and
+            provide timely warnings through an interactive dashboard.</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-index">02</span>
+          <h2 class="project-title">Scholarship Management System</h2>
+        </div>
+        <div class="project-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">RBAC</span>
+          <span class="tag">Spring Boot</span>
+        </div>
+        <ul>
+          <li>Developed a full-stack web platform covering end-to-end scholarship lifecycle: student applications,
+            document verification, eligibility checks, and multi-tier admin approval workflows.</li>
+          <li>Designed and implemented role-based access control (RBAC) with distinct portals for applicants, reviewers,
+            and admins; optimized a normalized MySQL schema for accurate tracking and summary reporting.</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-index">03</span>
+          <h2 class="project-title">AI-Based Athlete Performance &amp; Injury Prediction System</h2>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Pandas</span>
+        </div>
+        <ul>
+          <li>Built an ML pipeline to analyze training load, recovery metrics, and nutrition data; applied predictive
+            classification models to proactively flag high-risk athletes.</li>
+          <li>Designed recommendation logic using feature engineering, data preprocessing, and model evaluation
+            (cross-validation, precision/recall) to optimize training intensity per athlete profile.</li>
+        </ul>
+      </article>
     </div>
+  </main>
 
-    <div class="project-card">
-      <div class="project-title">AI-Based Athlete Performance &amp; Injury Prediction System</div>
-      <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Machine Learning</span>
-        <span class="tag">Pandas</span>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-meta">&copy; 2026 Krishnaprasath S &middot; Salem, Tamil Nadu</span>
+      <div class="footer-links">
+        <a href="project.html">Projects</a>
+        <a href="freelance.html">Freelance</a>
+        <a href="contact.html">Contact</a>
       </div>
-      <ul>
-        <li>Built an ML pipeline to analyze training load, recovery metrics, and nutrition data; applied predictive classification models to proactively flag high-risk athletes.</li>
-        <li>Designed recommendation logic using feature engineering, data preprocessing, and model evaluation (cross-validation, precision/recall) to optimize training intensity per athlete profile.</li>
-      </ul>
     </div>
+  </footer>
 
-  </div>
-
-</main>
-
-<script>
-  const toggle = document.getElementById('navToggle');
-  const links = document.getElementById('navLinks');
-  if (toggle && links) {
-    toggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = toggle.classList.toggle('open');
-      links.classList.toggle('active');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    links.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        toggle.classList.remove('open');
-        links.classList.remove('active');
-        toggle.setAttribute('aria-expanded', 'false');
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    if (toggle && links) {
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = toggle.classList.toggle('open');
+        links.classList.toggle('active');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-    });
-    document.addEventListener('click', (e) => {
-      if (!toggle.contains(e.target) && !links.contains(e.target)) {
-        toggle.classList.remove('open');
-        links.classList.remove('active');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
-</script>
-
+      links.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          toggle.classList.remove('open');
+          links.classList.remove('active');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!toggle.contains(e.target) && !links.contains(e.target)) {
+          toggle.classList.remove('open');
+          links.classList.remove('active');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  </script>
 </body>
+
 </html>
